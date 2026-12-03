@@ -27,7 +27,7 @@
 </template>
 
 <script setup lang="ts">
-import { useApiClient, useBlade, usePopup, type IBladeToolbar } from "@vc-shell/framework";
+import { absoluteUrl, downloadFile, useApiClient, useBlade, usePopup, type IBladeToolbar } from "@vc-shell/framework";
 import { VcBlade, VcButton, VcContainer } from "@vc-shell/framework/ui";
 import { computed, ref } from "vue";
 import { useI18n } from "vue-i18n";
@@ -62,13 +62,10 @@ const cancelling = ref(false);
   }
 })();
 
+// the url ends with the server's file name
 function download() {
-  const link = document.createElement("a");
-  link.href = new URL(job.value!.downloadUrl!, `${location.origin}/`).href;
-  link.download = "";
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
+  const url = job.value!.downloadUrl!;
+  downloadFile({ url: absoluteUrl(url), name: url.split("/").pop() });
 }
 
 const bladeToolbar = ref<IBladeToolbar[]>([
