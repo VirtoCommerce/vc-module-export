@@ -1,13 +1,11 @@
 using System;
 using System.Linq;
 using Microsoft.AspNetCore.Builder;
-using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.DependencyInjection;
 using VirtoCommerce.ExportModule.Core;
 using VirtoCommerce.ExportModule.Core.Model;
 using VirtoCommerce.ExportModule.Core.Services;
 using VirtoCommerce.ExportModule.CsvProvider;
-using VirtoCommerce.ExportModule.Data.Security;
 using VirtoCommerce.ExportModule.Data.Services;
 using VirtoCommerce.ExportModule.JsonProvider;
 using VirtoCommerce.ExportModule.Web.BackgroundJobs;
@@ -38,11 +36,6 @@ namespace VirtoCommerce.ExportModule.Web
             serviceCollection.AddTransient<IExportFileStorage, ExportFileStorage>();
 
             serviceCollection.AddBackgroundJob<ExportJob>();
-
-            serviceCollection.Configure<MvcOptions>(configure =>
-            {
-                configure.Filters.Add(typeof(AnyPolicyAuthorizationFilter));
-            });
         }
 
         public void PostInitialize(IApplicationBuilder appBuilder)
