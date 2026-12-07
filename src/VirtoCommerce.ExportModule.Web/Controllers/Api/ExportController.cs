@@ -7,10 +7,8 @@ using Microsoft.AspNetCore.Mvc;
 using VirtoCommerce.ExportModule.Core;
 using VirtoCommerce.ExportModule.Core.Model;
 using VirtoCommerce.ExportModule.Core.Services;
-using VirtoCommerce.ExportModule.Data.Security;
 using VirtoCommerce.ExportModule.Web.BackgroundJobs;
 using VirtoCommerce.ExportModule.Web.Model;
-using VirtoCommerce.Platform.Core;
 using VirtoCommerce.Platform.Core.Common;
 using VirtoCommerce.Platform.Core.ExportImport.PushNotifications;
 using VirtoCommerce.Platform.Core.Jobs;
@@ -161,11 +159,7 @@ namespace VirtoCommerce.ExportModule.Web.Controllers
         /// <returns></returns>
         [HttpGet]
         [Route("download/{fileName}")]
-        // VC0015: PlatformExport permission was moved to the BackupRestore module but the platform keeps
-        // the constant for backward compatibility; keep using it here to avoid an Export->BackupRestore dependency.
-#pragma warning disable VC0015
-        [AuthorizeAny(PlatformConstants.Security.Permissions.PlatformExport, ModuleConstants.Security.Permissions.Download)]
-#pragma warning restore VC0015
+        [Authorize(ModuleConstants.Security.Permissions.Download)]
         public async Task<ActionResult> DownloadExportFile([FromRoute] string fileName)
         {
             var contentType = MimeTypeResolver.ResolveContentType(fileName);
