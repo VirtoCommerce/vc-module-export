@@ -23,5 +23,6 @@
     <ProjectReference Include="..\..\src\VirtoCommerce.ExportModule.CsvProvider\VirtoCommerce.ExportModule.CsvProvider.csproj" />
     <ProjectReference Include="..\..\src\VirtoCommerce.ExportModule.Data\VirtoCommerce.ExportModule.Data.csproj" />
     <ProjectReference Include="..\..\src\VirtoCommerce.ExportModule.JsonProvider\VirtoCommerce.ExportModule.JsonProvider.csproj" />
+    <ProjectReference Include="..\..\src\VirtoCommerce.ExportModule.Web\VirtoCommerce.ExportModule.Web.csproj" />
   </ItemGroup>
 </Project>

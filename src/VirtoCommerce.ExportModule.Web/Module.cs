@@ -35,7 +35,7 @@ namespace VirtoCommerce.ExportModule.Web
             serviceCollection.AddTransient<IDataExporter, DataExporter>();
             serviceCollection.AddTransient<IExportFileStorage, ExportFileStorage>();
 
-            serviceCollection.AddBackgroundJob<ExportJob>();
+            serviceCollection.AddBackgroundJob<ExportJob>(triggerable: false);
         }
 
         public void PostInitialize(IApplicationBuilder appBuilder)
