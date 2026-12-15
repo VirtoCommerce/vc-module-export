@@ -92,6 +92,20 @@
       "FileNameTemplate": {
         "description": "The template (pattern) that will be used to generate exported file name. Parameters: 0 - date (the UTC time of file generation)",
         "title": "Export file name template"
+      },
+      "FileRetention": {
+        "Enabled": {
+          "title": "Delete old export files",
+          "description": "Deletes export files created by this module once they are older than the retention period. Off by default."
+        },
+        "Days": {
+          "title": "Keep export files (days)",
+          "description": "Number of days an export file is kept before it is deleted. Used when deleting old export files is on."
+        },
+        "Cron": {
+          "title": "Schedule for deleting old export files",
+          "description": "Cron expression for the job that deletes old export files."
+        }
       }
     }
   }

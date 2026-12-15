@@ -92,6 +92,20 @@
       "FileNameTemplate": {
         "description": "Le modèle (motif) qui sera utilisé pour générer le nom du fichier exporté. Paramètres : 0 - date (l'heure UTC de génération du fichier)",
         "title": "Modèle de nom de fichier d'exportation"
+      },
+      "FileRetention": {
+        "Enabled": {
+          "title": "Supprimer les anciens fichiers d'export",
+          "description": "Supprime les fichiers d'export créés par ce module lorsqu'ils dépassent la durée de conservation. Désactivé par défaut."
+        },
+        "Days": {
+          "title": "Conserver les fichiers d'export (jours)",
+          "description": "Nombre de jours de conservation d'un fichier d'export avant sa suppression. Utilisé lorsque la suppression des anciens fichiers est activée."
+        },
+        "Cron": {
+          "title": "Planification de la suppression des anciens fichiers d'export",
+          "description": "Expression cron de la tâche qui supprime les anciens fichiers d'export."
+        }
       }
     }
   }

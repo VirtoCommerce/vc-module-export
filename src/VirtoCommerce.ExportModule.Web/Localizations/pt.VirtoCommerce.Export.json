@@ -92,6 +92,20 @@
       "FileNameTemplate": {
         "description": "O modelo (padrão) que será usado para gerar o nome do arquivo exportado. Parâmetros: 0 - data (o tempo UTC de geração do arquivo)",
         "title": "Modelo de nome de arquivo de exportação"
+      },
+      "FileRetention": {
+        "Enabled": {
+          "title": "Excluir arquivos de exportação antigos",
+          "description": "Exclui os arquivos de exportação criados por este módulo quando ultrapassam o período de retenção. Desativado por padrão."
+        },
+        "Days": {
+          "title": "Manter arquivos de exportação (dias)",
+          "description": "Número de dias que um arquivo de exportação é mantido antes de ser excluído. Usado quando a exclusão de arquivos antigos está ativada."
+        },
+        "Cron": {
+          "title": "Agendamento da exclusão de arquivos de exportação antigos",
+          "description": "Expressão cron do job que exclui os arquivos de exportação antigos."
+        }
       }
     }
   }

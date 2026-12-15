@@ -92,6 +92,20 @@
       "FileNameTemplate": {
         "description": "Malen (mønsteret) som vil bli brukt til å generere eksportert filnavn. Parametere: 0 - dato (UTC-tiden for filgenerering)",
         "title": "Mal for eksportfilnavn"
+      },
+      "FileRetention": {
+        "Enabled": {
+          "title": "Slett gamle eksportfiler",
+          "description": "Sletter eksportfiler opprettet av denne modulen når de er eldre enn oppbevaringstiden. Av som standard."
+        },
+        "Days": {
+          "title": "Behold eksportfiler (dager)",
+          "description": "Antall dager en eksportfil beholdes før den slettes. Brukes når sletting av gamle filer er på."
+        },
+        "Cron": {
+          "title": "Tidsplan for sletting av gamle eksportfiler",
+          "description": "Cron-uttrykk for jobben som sletter gamle eksportfiler."
+        }
       }
     }
   }

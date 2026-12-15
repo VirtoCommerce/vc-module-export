@@ -92,6 +92,20 @@
       "FileNameTemplate": {
         "description": "用于生成导出文件名的模板（模式）。参数：0 - 日期（文件生成的UTC时间）",
         "title": "导出文件名模板"
+      },
+      "FileRetention": {
+        "Enabled": {
+          "title": "删除旧的导出文件",
+          "description": "超过保留期后删除本模块创建的导出文件。默认关闭。"
+        },
+        "Days": {
+          "title": "导出文件保留天数",
+          "description": "导出文件在删除前保留的天数。在启用删除旧导出文件时使用。"
+        },
+        "Cron": {
+          "title": "删除旧导出文件的计划",
+          "description": "删除旧导出文件的作业的 cron 表达式。"
+        }
       }
     }
   }
