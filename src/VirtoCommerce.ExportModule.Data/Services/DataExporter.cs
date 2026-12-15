@@ -12,6 +12,11 @@ namespace VirtoCommerce.ExportModule.Data.Services
 {
     public class DataExporter : IDataExporter
     {
+        /// <summary>
+        /// How many failed records are listed in the progress; the rest are counted.
+        /// </summary>
+        public const int MaxListedErrors = 100;
+
         private readonly IKnownExportTypesResolver _exportTypesResolver;
         private readonly IExportProviderFactory _exportProviderFactory;
 
@@ -30,12 +35,20 @@ namespace VirtoCommerce.ExportModule.Data.Services
 
             token.ThrowIfCancellationRequested();
 
+            // The exporter pages through all the data itself: a client offset or page size would pin it to one page
+            if (request.DataQuery != null)
+            {
+                request.DataQuery.Skip = null;
+                request.DataQuery.Take = null;
+            }
+
             var exportedTypeDefinition = _exportTypesResolver.ResolveExportedTypeDefinition(request.ExportTypeName);
             var pagedDataSource = (exportedTypeDefinition.DataSourceFactory ?? throw new ArgumentNullException(nameof(ExportedTypeDefinition.DataSourceFactory))).Create(request.DataQuery);
 
             var completedMessage = "Export completed";
             var totalCount = pagedDataSource.GetTotalCount();
             var exportedCount = 0;
+            var errors = new ErrorList();
             var exportProgress = new ExportProgressInfo
             {
                 ProcessedCount = 0,
@@ -66,7 +79,7 @@ namespace VirtoCommerce.ExportModule.Data.Services
                     token.ThrowIfCancellationRequested();
                     foreach (var obj in pagedDataSource.Items)
                     {
-                        ExportObject(exportProvider, writer, request, obj, needTabularData, exportProgress, progressCallback);
+                        ExportObject(exportProvider, writer, request, obj, needTabularData, exportProgress, progressCallback, errors);
                         exportedCount++;
                     }
 
@@ -85,6 +98,11 @@ namespace VirtoCommerce.ExportModule.Data.Services
             }
             finally
             {
+                if (errors.NotListedCount > 0)
+                {
+                    exportProgress.Errors.Add($"{errors.NotListedCount} more records could not be exported.");
+                }
+
                 if (exportProgress.Errors.Count > 0)
                 {
                     completedMessage = "Export completed with errors";
@@ -96,7 +114,7 @@ namespace VirtoCommerce.ExportModule.Data.Services
         }
 
 
-        private static void ExportObject(IExportProvider exportProvider, TextWriter writer, ExportDataRequest request, IExportable obj, bool needTabularData, ExportProgressInfo exportProgress, Action<ExportProgressInfo> progressCallback)
+        private static void ExportObject(IExportProvider exportProvider, TextWriter writer, ExportDataRequest request, IExportable obj, bool needTabularData, ExportProgressInfo exportProgress, Action<ExportProgressInfo> progressCallback, ErrorList errors)
         {
             try
             {
@@ -116,9 +134,22 @@ namespace VirtoCommerce.ExportModule.Data.Services
             }
             catch (Exception e)
             {
-                exportProgress.Errors.Add(e.Message);
-                progressCallback(exportProgress);
+                // The progress (with its errors) is sent after each failed record only while the list is short
+                if (exportProgress.Errors.Count < MaxListedErrors)
+                {
+                    exportProgress.Errors.Add(e.Message);
+                    progressCallback(exportProgress);
+                }
+                else
+                {
+                    errors.NotListedCount++;
+                }
             }
+        }
+
+        private sealed class ErrorList
+        {
+            public int NotListedCount { get; set; }
         }
 
         private static void WriteRecord(IExportProvider exportProvider, TextWriter writer, ExportDataRequest request, IExportable exportable, bool needTabularData)
