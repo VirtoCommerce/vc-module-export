@@ -33,7 +33,7 @@ public class DeleteExpiredExportFilesJob(
 
         var deleted = await exportFileStorage.DeleteFilesOlderThanAsync(DateTime.UtcNow.AddDays(-retentionDays), cancellationToken);
 
-        if (deleted > 0)
+        if (deleted > 0 && logger.IsEnabled(LogLevel.Information))
         {
             logger.LogInformation("Deleted {Count} export files older than {Days} days.", deleted, retentionDays);
         }

@@ -18,8 +18,8 @@ namespace VirtoCommerce.ExportModule.Data.Services;
 
 public partial class ExportFileStorage : IExportFileStorage
 {
-    // The unguessable part this module adds to every export file name: "_" + 32 lowercase hex digits before the extension
-    private const int UniquePartLength = 32;
+    // The unguessable part this module adds to every export file name: "_" + 32 lowercase hex digits (16 random bytes) before the extension
+    private const int UniquePartBytes = 16;
 
     private readonly PlatformOptions _platformOptions;
     private readonly ISettingsManager _settingsManager;
@@ -81,7 +81,7 @@ public partial class ExportFileStorage : IExportFileStorage
     /// </summary>
     protected virtual string GenerateUniquePart()
     {
-        return Convert.ToHexStringLower(RandomNumberGenerator.GetBytes(UniquePartLength / 2));
+        return Convert.ToHexStringLower(RandomNumberGenerator.GetBytes(UniquePartBytes));
     }
 
     /// <summary>
