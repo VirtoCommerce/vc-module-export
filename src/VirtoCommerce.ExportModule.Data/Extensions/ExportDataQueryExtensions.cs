@@ -33,30 +33,35 @@ namespace VirtoCommerce.ExportModule.Data.Extensions
             {
                 foreach (var property in obj.GetType().GetProperties().Where(x => x.CanRead && x.CanWrite))
                 {
-                    var propertyName = property.GetDerivedName(baseMemberName);
-
-                    // Entity or a collection of entities
-                    if (property.PropertyType.IsEntityReference())
-                    {
-                        if (depth >= MaxPropertyPathDepth ||
-                            !includedProperties.Any(x => x.FullName.StartsWith($"{propertyName}.", StringComparison.InvariantCultureIgnoreCase)))
-                        {
-                            property.SetValue(obj, null);
-                        }
-                        else
-                        {
-                            FilterNested(dataQuery, obj, property, propertyName, depth, path);
-                        }
-                    }
-                    else if (!includedProperties.Any(x => x.FullName.Equals(propertyName, StringComparison.InvariantCultureIgnoreCase)))
-                    {
-                        property.SetValue(obj, null);
-                    }
+                    FilterProperty(dataQuery, obj, property, property.GetDerivedName(baseMemberName), depth, path);
                 }
             }
             finally
             {
                 path.Remove(obj);
+            }
+        }
+
+        private static void FilterProperty(ExportDataQuery dataQuery, object obj, System.Reflection.PropertyInfo property, string propertyName, int depth, HashSet<object> path)
+        {
+            var includedProperties = dataQuery.IncludedProperties;
+
+            // Entity or a collection of entities
+            if (property.PropertyType.IsEntityReference())
+            {
+                if (depth >= MaxPropertyPathDepth ||
+                    !includedProperties.Any(x => x.FullName.StartsWith($"{propertyName}.", StringComparison.InvariantCultureIgnoreCase)))
+                {
+                    property.SetValue(obj, null);
+                }
+                else
+                {
+                    FilterNested(dataQuery, obj, property, propertyName, depth, path);
+                }
+            }
+            else if (!includedProperties.Any(x => x.FullName.Equals(propertyName, StringComparison.InvariantCultureIgnoreCase)))
+            {
+                property.SetValue(obj, null);
             }
         }
 

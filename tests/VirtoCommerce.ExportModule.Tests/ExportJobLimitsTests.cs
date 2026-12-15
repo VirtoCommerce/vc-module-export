@@ -111,7 +111,7 @@ public class ExportJobLimitsTests
         Assert.True(callbacks < items.Count, $"{callbacks} progress callbacks for {items.Count} records");
     }
 
-    private static DataExporter CreateExporter(Action<ExportDataQuery> onCreate, IList<IExportable> items, Action writeRecord)
+    private static DataExporter CreateExporter(Action<ExportDataQuery> onCreate, List<IExportable> items, Action writeRecord)
     {
         var dataSource = new Mock<IPagedDataSource>();
         var fetched = false;
