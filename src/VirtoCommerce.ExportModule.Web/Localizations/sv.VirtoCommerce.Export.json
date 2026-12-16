@@ -92,6 +92,20 @@
       "FileNameTemplate": {
         "description": "Mallen (mönstret) som kommer att användas för att generera exporterat filnamn. Parametrar: 0 - datum (UTC-tiden för filgenerering)",
         "title": "Mall för exportfilnamn"
+      },
+      "FileRetention": {
+        "Enabled": {
+          "title": "Ta bort gamla exportfiler",
+          "description": "Tar bort exportfiler som skapats av den här modulen när de är äldre än lagringstiden. Av som standard."
+        },
+        "Days": {
+          "title": "Behåll exportfiler (dagar)",
+          "description": "Antal dagar en exportfil behålls innan den tas bort. Används när borttagning av gamla filer är på."
+        },
+        "Cron": {
+          "title": "Schema för borttagning av gamla exportfiler",
+          "description": "Cron-uttryck för jobbet som tar bort gamla exportfiler."
+        }
       }
     }
   }
