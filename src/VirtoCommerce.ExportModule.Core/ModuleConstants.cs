@@ -22,6 +22,8 @@ namespace VirtoCommerce.ExportModule.Core
         {
             public static class General
             {
+                public const int DefaultFileRetentionDays = 7;
+
                 public static SettingDescriptor ExportFileNameTemplate = new SettingDescriptor
                 {
                     Name = "Export.FileNameTemplate",
@@ -30,11 +32,38 @@ namespace VirtoCommerce.ExportModule.Core
                     DefaultValue = "export_{0:yyyyMMddHHmmss}"
                 };
 
+                public static SettingDescriptor FileRetentionEnabled { get; } = new()
+                {
+                    Name = "Export.FileRetention.Enabled",
+                    ValueType = SettingValueType.Boolean,
+                    GroupName = "Generic Export|General",
+                    DefaultValue = false,
+                };
+
+                public static SettingDescriptor FileRetentionDays { get; } = new()
+                {
+                    Name = "Export.FileRetention.Days",
+                    ValueType = SettingValueType.PositiveInteger,
+                    GroupName = "Generic Export|General",
+                    DefaultValue = DefaultFileRetentionDays,
+                };
+
+                public static SettingDescriptor FileRetentionCron { get; } = new()
+                {
+                    Name = "Export.FileRetention.Cron",
+                    ValueType = SettingValueType.Cron,
+                    GroupName = "Generic Export|General",
+                    DefaultValue = "0 3 * * *",
+                };
+
                 public static IEnumerable<SettingDescriptor> AllSettings
                 {
                     get
                     {
                         yield return ExportFileNameTemplate;
+                        yield return FileRetentionEnabled;
+                        yield return FileRetentionDays;
+                        yield return FileRetentionCron;
                     }
                 }
             }

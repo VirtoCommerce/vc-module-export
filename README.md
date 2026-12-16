@@ -16,7 +16,8 @@ The Generic Export module provides a pluggable, provider-based export infrastruc
 * **Tabular conversion** — Entities that implement `ITabularConvertible` can be flattened for CSV export while retaining their full hierarchy for JSON export.
 * **Paged data retrieval** — A generic `ExportPagedDataSource` base class handles pagination, so consuming modules only need to implement the data-fetch logic.
 * **Fluent type registration** — `ExportedTypeDefinitionBuilder` and its extension methods provide a fluent API for registering export types with metadata, data sources, and groups.
-* **Configurable file naming** — Export file names are generated from a configurable template with timestamp formatting.
+* **Configurable file naming** — Export file names are generated from a configurable template with timestamp formatting, followed by a random part.
+* **Retention of export files** — Old export files can be deleted on a schedule (off by default).
 * **OR-based authorization** — The `AuthorizeAny` attribute allows endpoints to accept any one of several permissions (e.g., platform export OR module download).
 
 ## Configuration
@@ -25,7 +26,21 @@ The Generic Export module provides a pluggable, provider-based export infrastruc
 
 | Setting | Type | Default | Description |
 |---------|------|---------|-------------|
-| `Export.FileNameTemplate` | ShortText | `export_{0:yyyyMMddHHmmss}` | Template for generated export file names. `{0}` is replaced with the UTC timestamp. |
+| `Export.FileNameTemplate` | ShortText | `export_{0:yyyyMMddHHmmss}` | Template for generated export file names. `{0}` is replaced with the UTC timestamp. The module appends `_` and 32 random hexadecimal characters before the extension, e.g. `export_20261215112713_7f3c9a1e....csv`. |
+| `Export.FileRetention.Enabled` | Boolean | `false` | Deletes export files created by this module once they are older than `Export.FileRetention.Days`. |
+| `Export.FileRetention.Days` | PositiveInteger | `7` | Days an export file is kept before it is deleted. |
+| `Export.FileRetention.Cron` | Cron | `0 3 * * *` | Schedule of the job that deletes old export files. |
+
+### Export Files
+
+Export files are written through the platform asset storage (`IBlobStorageProvider`) into the folder set by the platform option `DefaultExportFolder` (`export` by default) and are downloaded through `GET /api/export/download/{fileName}`, which requires `export:download`.
+
+* File names end with a random part, so two exports started in the same second get different files and names cannot be guessed from the time of the export.
+* The retention job deletes only files with the random part. Files of other modules in the same folder, and files created by earlier versions of this module, are left as they are.
+* The asset storage may also serve the export folder as static content: a file-system storage under a public assets path, or an Azure Blob container with anonymous read access. Recommended:
+  * keep the export folder out of public asset delivery. On a hosted environment (Virto Cloud or your own), deny requests to the export folder's public paths at the front door, load balancer or CDN, for example `/assets/export/*` and `/cms-content/assets/export/*`, or the path that matches your asset `PublicUrl` and `DefaultExportFolder`;
+  * for Azure Blob Storage, keep anonymous access off for the container that holds the export folder;
+  * turn on `Export.FileRetention.Enabled`.
 
 ### Permissions
 

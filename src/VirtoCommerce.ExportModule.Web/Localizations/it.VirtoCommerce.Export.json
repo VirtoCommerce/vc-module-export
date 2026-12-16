@@ -92,6 +92,20 @@
       "FileNameTemplate": {
         "description": "Il modello (pattern) che verrà utilizzato per generare il nome del file esportato. Parametri: 0 - data (l'ora UTC di generazione del file)",
         "title": "Modello del nome del file di esportazione"
+      },
+      "FileRetention": {
+        "Enabled": {
+          "title": "Elimina i vecchi file di esportazione",
+          "description": "Elimina i file di esportazione creati da questo modulo quando superano il periodo di conservazione. Disattivato per impostazione predefinita."
+        },
+        "Days": {
+          "title": "Conserva i file di esportazione (giorni)",
+          "description": "Numero di giorni in cui un file di esportazione viene conservato prima di essere eliminato. Usato quando l'eliminazione dei vecchi file è attiva."
+        },
+        "Cron": {
+          "title": "Pianificazione dell'eliminazione dei vecchi file di esportazione",
+          "description": "Espressione cron del processo che elimina i vecchi file di esportazione."
+        }
       }
     }
   }
