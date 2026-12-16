@@ -92,6 +92,20 @@
       "FileNameTemplate": {
         "description": "Die Vorlage (Muster), die zur Generierung des exportierten Dateinamens verwendet wird. Parameter: 0 - Datum (UTC-Zeit der Dateierstellung)",
         "title": "Vorlage für Exportdateinamen"
+      },
+      "FileRetention": {
+        "Enabled": {
+          "title": "Alte Exportdateien löschen",
+          "description": "Löscht von diesem Modul erstellte Exportdateien, sobald sie älter als die Aufbewahrungsdauer sind. Standardmäßig aus."
+        },
+        "Days": {
+          "title": "Exportdateien aufbewahren (Tage)",
+          "description": "Anzahl der Tage, die eine Exportdatei aufbewahrt wird, bevor sie gelöscht wird. Gilt, wenn das Löschen alter Exportdateien aktiviert ist."
+        },
+        "Cron": {
+          "title": "Zeitplan zum Löschen alter Exportdateien",
+          "description": "Cron-Ausdruck für den Job, der alte Exportdateien löscht."
+        }
       }
     }
   }

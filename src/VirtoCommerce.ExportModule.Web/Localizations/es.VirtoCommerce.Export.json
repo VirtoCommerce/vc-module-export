@@ -92,6 +92,20 @@
       "FileNameTemplate": {
         "description": "La plantilla (patrón) que se utilizará para generar el nombre del archivo exportado. Parámetros: 0 - fecha (la hora UTC de generación del archivo)",
         "title": "Plantilla de nombre de archivo de exportación"
+      },
+      "FileRetention": {
+        "Enabled": {
+          "title": "Eliminar archivos de exportación antiguos",
+          "description": "Elimina los archivos de exportación creados por este módulo cuando superan el período de conservación. Desactivado de forma predeterminada."
+        },
+        "Days": {
+          "title": "Conservar archivos de exportación (días)",
+          "description": "Número de días que se conserva un archivo de exportación antes de eliminarlo. Se usa cuando la eliminación de archivos antiguos está activada."
+        },
+        "Cron": {
+          "title": "Programación para eliminar archivos de exportación antiguos",
+          "description": "Expresión cron del trabajo que elimina los archivos de exportación antiguos."
+        }
       }
     }
   }

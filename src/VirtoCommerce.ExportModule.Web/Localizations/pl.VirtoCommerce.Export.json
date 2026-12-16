@@ -92,6 +92,20 @@
       "FileNameTemplate": {
         "description": "Szablon (wzorzec), który będzie używany do generowania nazwy eksportowanego pliku. Parametry: 0 - data (czas UTC generowania pliku)",
         "title": "Szablon nazwy pliku eksportu"
+      },
+      "FileRetention": {
+        "Enabled": {
+          "title": "Usuwaj stare pliki eksportu",
+          "description": "Usuwa pliki eksportu utworzone przez ten moduł, gdy są starsze niż okres przechowywania. Domyślnie wyłączone."
+        },
+        "Days": {
+          "title": "Przechowuj pliki eksportu (dni)",
+          "description": "Liczba dni przechowywania pliku eksportu przed jego usunięciem. Używane, gdy usuwanie starych plików jest włączone."
+        },
+        "Cron": {
+          "title": "Harmonogram usuwania starych plików eksportu",
+          "description": "Wyrażenie cron zadania usuwającego stare pliki eksportu."
+        }
       }
     }
   }
