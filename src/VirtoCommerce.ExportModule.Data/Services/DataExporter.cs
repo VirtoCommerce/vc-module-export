@@ -12,6 +12,11 @@ namespace VirtoCommerce.ExportModule.Data.Services
 {
     public class DataExporter : IDataExporter
     {
+        /// <summary>
+        /// How many failed records are listed in the progress; the rest are counted.
+        /// </summary>
+        public const int MaxListedErrors = 100;
+
         private readonly IKnownExportTypesResolver _exportTypesResolver;
         private readonly IExportProviderFactory _exportProviderFactory;
 
@@ -30,6 +35,8 @@ namespace VirtoCommerce.ExportModule.Data.Services
 
             token.ThrowIfCancellationRequested();
 
+            ResetPaging(request.DataQuery);
+
             var exportedTypeDefinition = _exportTypesResolver.ResolveExportedTypeDefinition(request.ExportTypeName);
             var pagedDataSource = (exportedTypeDefinition.DataSourceFactory ?? throw new ArgumentNullException(nameof(ExportedTypeDefinition.DataSourceFactory))).Create(request.DataQuery);
 
@@ -43,6 +50,7 @@ namespace VirtoCommerce.ExportModule.Data.Services
                 Description = "Export has started",
             };
             progressCallback(exportProgress);
+            var progress = new ProgressContext(exportProgress, progressCallback);
 
             try
             {
@@ -66,7 +74,7 @@ namespace VirtoCommerce.ExportModule.Data.Services
                     token.ThrowIfCancellationRequested();
                     foreach (var obj in pagedDataSource.Items)
                     {
-                        ExportObject(exportProvider, writer, request, obj, needTabularData, exportProgress, progressCallback);
+                        ExportObject(exportProvider, writer, request, obj, needTabularData, progress);
                         exportedCount++;
                     }
 
@@ -85,6 +93,8 @@ namespace VirtoCommerce.ExportModule.Data.Services
             }
             finally
             {
+                progress.AddNotListedCount();
+
                 if (exportProgress.Errors.Count > 0)
                 {
                     completedMessage = "Export completed with errors";
@@ -96,7 +106,17 @@ namespace VirtoCommerce.ExportModule.Data.Services
         }
 
 
-        private static void ExportObject(IExportProvider exportProvider, TextWriter writer, ExportDataRequest request, IExportable obj, bool needTabularData, ExportProgressInfo exportProgress, Action<ExportProgressInfo> progressCallback)
+        // The exporter pages through all the data itself: a client offset or page size would pin it to one page
+        private static void ResetPaging(ExportDataQuery dataQuery)
+        {
+            if (dataQuery != null)
+            {
+                dataQuery.Skip = null;
+                dataQuery.Take = null;
+            }
+        }
+
+        private static void ExportObject(IExportProvider exportProvider, TextWriter writer, ExportDataRequest request, IExportable obj, bool needTabularData, ProgressContext progress)
         {
             try
             {
@@ -116,8 +136,34 @@ namespace VirtoCommerce.ExportModule.Data.Services
             }
             catch (Exception e)
             {
-                exportProgress.Errors.Add(e.Message);
-                progressCallback(exportProgress);
+                progress.AddError(e.Message);
+            }
+        }
+
+        private sealed class ProgressContext(ExportProgressInfo exportProgress, Action<ExportProgressInfo> progressCallback)
+        {
+            private int _notListedCount;
+
+            // The progress (with its errors) is sent after each failed record only while the list is short
+            public void AddError(string message)
+            {
+                if (exportProgress.Errors.Count < MaxListedErrors)
+                {
+                    exportProgress.Errors.Add(message);
+                    progressCallback(exportProgress);
+                }
+                else
+                {
+                    _notListedCount++;
+                }
+            }
+
+            public void AddNotListedCount()
+            {
+                if (_notListedCount > 0)
+                {
+                    exportProgress.Errors.Add($"{_notListedCount} more records could not be exported.");
+                }
             }
         }
 
