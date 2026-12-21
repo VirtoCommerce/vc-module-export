@@ -42,6 +42,12 @@ Export files are written through the platform asset storage (`IBlobStorageProvid
   * for Azure Blob Storage, keep anonymous access off for the container that holds the export folder;
   * turn on `Export.FileRetention.Enabled`.
 
+### Export Run Limits
+
+* The export job pages through the data itself: `Skip` and `Take` of the data query in `POST /api/export/run` are ignored (the preview endpoints still page with them).
+* Nested entities are exported along `IncludedProperties` paths up to 10 levels deep, and a reference back to an object already being exported (a cycle) is not followed.
+* The progress lists the first 100 failed records; further failures are counted in one closing line.
+
 ### Permissions
 
 | Permission | Description |
