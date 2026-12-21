@@ -92,6 +92,20 @@
       "FileNameTemplate": {
         "description": "Malli (kaava), jota käytetään viedyn tiedoston nimen luomiseen. Parametrit: 0 - päivämäärä (tiedoston luonnin UTC-aika)",
         "title": "Vientitiedoston nimen malli"
+      },
+      "FileRetention": {
+        "Enabled": {
+          "title": "Poista vanhat vientitiedostot",
+          "description": "Poistaa tämän moduulin luomat vientitiedostot, kun ne ovat säilytysaikaa vanhempia. Oletuksena pois päältä."
+        },
+        "Days": {
+          "title": "Säilytä vientitiedostot (päivää)",
+          "description": "Montako päivää vientitiedostoa säilytetään ennen poistamista. Käytetään, kun vanhojen tiedostojen poisto on päällä."
+        },
+        "Cron": {
+          "title": "Vanhojen vientitiedostojen poiston aikataulu",
+          "description": "Cron-lauseke työlle, joka poistaa vanhat vientitiedostot."
+        }
       }
     }
   }
